@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Lab Logistics LLC | Facility and site services, Vancouver, Washington</title>
+<meta name="description" content="Snow Lab Logistics LLC is a Vancouver, Washington small business that holds and manages facility and site service contracts for government buyers in southwest Washington and northwest Oregon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f1ea;
+    --paper-deep: #e8e5db;
+    --ink: #0e1b2a;
+    --ink-soft: #4a5868;
+    --ice: #c9dce6;
+    --signal: #d9481f;
+    --rule: rgba(14, 27, 42, 0.09);
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    /* survey-grid texture */
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 96px 96px;
+    background-position: -1px -1px;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* top bar */
+  header.bar { border-bottom: 1px solid var(--ink); background: var(--paper); position: sticky; top: 0; z-index: 10; }
+  .bar .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 24px; }
+  .mark { font-weight: 900; font-stretch: 118%; letter-spacing: 0.02em; text-decoration: none; font-size: 1.05rem; }
+  .mark span { font-weight: 400; font-stretch: 100%; color: var(--ink-soft); }
+  nav { display: flex; gap: 26px; align-items: center; }
+  nav a { text-decoration: none; position: relative; padding: 6px 0; }
+  nav a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+  nav a:hover::after { transform: scaleX(1); }
+  .coords { color: var(--ink-soft); }
+
+  /* hero */
+  .hero { padding: 88px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+  .kicker { color: var(--signal); margin-bottom: 26px; display: block; }
+  h1 {
+    font-weight: 900; font-stretch: 112%;
+    font-size: clamp(2.7rem, 7.4vw, 6.3rem);
+    line-height: 0.93; letter-spacing: -0.025em;
+  }
+  h1 em { font-style: normal; font-weight: 400; font-stretch: 80%; letter-spacing: -0.01em; }
+  .lede { max-width: 34em; margin-top: 34px; font-size: 1.2rem; color: var(--ink-soft); }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .actions { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700; font-stretch: 105%;
+    padding: 15px 24px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+    box-shadow: 6px 6px 0 var(--signal); transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--signal); }
+  .btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--signal); }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: none; }
+  .btn.ghost:hover { background: var(--ice); transform: none; }
+
+  /* vendor record: overlaps the band below */
+  .record {
+    background: var(--ink); color: var(--paper); padding: 26px 26px 22px;
+    transform: translateY(54px); box-shadow: -10px 10px 0 var(--ice); position: relative; z-index: 2;
+  }
+  .record h2 { font-family: var(--mono); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); padding-bottom: 14px; border-bottom: 1px solid rgba(243, 241, 234, 0.25); }
+  .record dl { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; }
+  .record dt, .record dd { padding: 11px 0; border-bottom: 1px solid rgba(243, 241, 234, 0.14); font-family: var(--mono); font-size: 0.86rem; }
+  .record dt { color: var(--ice); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; padding-top: 13px; }
+  .record dd { text-align: right; }
+  .record dl > :nth-last-child(-n+2) { border-bottom: 0; }
+
+  .band { background: var(--ice); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 30px 0 26px; }
+  .band p { max-width: 54%; font-weight: 600; font-size: 1.05rem; }
+
+  /* sections */
+  section { padding: 110px 0 0; }
+  .head { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: baseline; margin-bottom: 44px; }
+  .head .mono { color: var(--ink-soft); }
+  h2.title { font-weight: 800; font-stretch: 108%; font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1; letter-spacing: -0.02em; }
+
+  /* services ledger */
+  .ledger { list-style: none; border-top: 2px solid var(--ink); }
+  .ledger li {
+    display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.5fr) 96px; gap: 22px; align-items: baseline;
+    padding: 22px 14px; border-bottom: 1px solid var(--ink);
+    transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+  }
+  .ledger li:hover { background: var(--ink); color: var(--paper); padding-left: 26px; }
+  .ledger li:hover .n, .ledger li:hover .code, .ledger li:hover p { color: var(--ice); }
+  .ledger .n, .ledger .code { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft); }
+  .ledger .code { text-align: right; }
+  .ledger h3 { font-weight: 700; font-stretch: 106%; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.01em; }
+  .ledger p { color: var(--ink-soft); font-size: 0.98rem; }
+  .note { margin-top: 18px; color: var(--ink-soft); font-size: 0.92rem; max-width: 46em; }
+
+  /* method */
+  .method { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0; border: 2px solid var(--ink); background: var(--paper); }
+  .method div { padding: 30px 28px 34px; border-right: 1px solid var(--ink); }
+  .method div:last-child { border-right: 0; }
+  .method div:first-child { background: var(--paper-deep); }
+  .method .step { font-family: var(--mono); font-size: 0.78rem; color: var(--signal); letter-spacing: 0.06em; }
+  .method h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.1; margin: 14px 0 12px; letter-spacing: -0.01em; }
+  .method div:first-child h3 { font-size: 2rem; }
+  .method p { color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* area */
+  .area { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .area p { font-size: 1.15rem; max-width: 30em; }
+  .places { list-style: none; columns: 2; column-gap: 28px; font-family: var(--mono); font-size: 0.84rem; }
+  .places li { padding: 9px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+
+  /* contact */
+  .contact { margin-top: 120px; background: var(--ink); color: var(--paper); padding: 96px 0 40px; }
+  .contact .mono { color: var(--ice); }
+  .contact a.mail {
+    display: inline-block; margin: 22px 0 14px; text-decoration: none;
+    font-weight: 900; font-stretch: 100%; letter-spacing: -0.02em; line-height: 1;
+    font-size: clamp(1.5rem, 4.6vw, 3.9rem); border-bottom: 4px solid var(--signal);
+    transition: color 0.2s ease, border-color 0.2s ease; word-break: break-word;
+  }
+  .contact a.mail:hover { color: var(--ice); border-color: var(--ice); }
+  .contact p { color: var(--ice); max-width: 36em; }
+  .foot { margin-top: 84px; padding-top: 20px; border-top: 1px solid rgba(243, 241, 234, 0.22); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--ice); }
+
+  /* entrance motion */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { opacity: 0; transform: translateY(18px); animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+    .rise.d1 { animation-delay: 0.08s; } .rise.d2 { animation-delay: 0.18s; } .rise.d3 { animation-delay: 0.3s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .record.rise { animation-name: riseRecord; }
+    @keyframes riseRecord { from { opacity: 0; transform: translateY(80px); } to { opacity: 1; transform: translateY(54px); } }
+  }
+
+  @media (max-width: 900px) {
+    .coords, nav a:not(.keep) { display: none; }
+    .hero { padding-top: 56px; }
+    .hero-grid, .area { grid-template-columns: 1fr; }
+    .record { transform: none; margin-top: 18px; box-shadow: -6px 6px 0 var(--ice); }
+    .record.rise { animation-name: rise; }
+    .band { margin-top: 40px; } .band p { max-width: none; }
+    .head { grid-template-columns: 1fr; gap: 8px; }
+    .ledger li { grid-template-columns: 40px 1fr; }
+    .ledger p { grid-column: 2; } .ledger .code { grid-column: 2; text-align: left; }
+    .method { grid-template-columns: 1fr; }
+    .method div { border-right: 0; border-bottom: 1px solid var(--ink); }
+    .method div:last-child { border-bottom: 0; }
+    section { padding-top: 76px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">SNOW LAB <span>LOGISTICS LLC</span></a>
+    <nav>
+      <span class="mono coords">45.64&deg; N &nbsp;122.66&deg; W</span>
+      <a href="#services">Services</a>
+      <a href="#method">How we work</a>
+      <a href="#area">Service area</a>
+      <a class="keep" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="mono kicker rise">Small business prime contractor &middot; Vancouver, Washington</span>
+        <h1 class="rise d1">One contract holder. <em>Local crews on the ground.</em></h1>
+        <p class="lede rise d2">Snow Lab Logistics holds and manages facility and site service contracts for government buyers in southwest Washington and northwest Oregon. <strong>You get one accountable contact.</strong> The work is done by licensed local companies we select, schedule and check.</p>
+        <div class="actions rise d3">
+          <a class="btn" href="#contact">Request a quote</a>
+          <a class="btn ghost" href="#services">See what we cover</a>
+        </div>
+      </div>
+      <aside class="record rise d2" aria-label="Vendor record">
+        <h2>Vendor record</h2>
+        <dl>
+          <dt>Legal name</dt><dd>Snow Lab Logistics LLC</dd>
+          <dt>Unique Entity ID</dt><dd>K2U7SSMVCJ56</dd>
+          <dt>CAGE code</dt><dd>9MDV3</dd>
+          <dt>Primary NAICS</dt><dd>561730</dd>
+          <dt>Size</dt><dd>Small business</dd>
+          <dt>Ownership</dt><dd>Minority owned</dd>
+          <dt>Formed</dt><dd>Washington, 2023</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap"><p>Built for small recurring jobs: the yearly service contracts and purchase orders that keep a field office, a ranger district or a boat station running.</p></div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head"><span class="mono">01 / Services</span><h2 class="title">What we cover</h2></div>
+      <ol class="ledger">
+        <li><span class="n">01</span><h3>Grounds and landscaping</h3><p>Mowing, brush and vegetation control, seasonal site cleanup.</p><span class="code">561730</span></li>
+        <li><span class="n">02</span><h3>Janitorial</h3><p>Recurring cleaning for offices, field trailers and visitor buildings.</p><span class="code">561720</span></li>
+        <li><span class="n">03</span><h3>Septic and vault toilet pumping</h3><p>Scheduled and on-call pumping at recreation sites and remote facilities, by state-licensed pumpers.</p><span class="code">562991</span></li>
+        <li><span class="n">04</span><h3>Trash and recycling collection</h3><p>Dumpster and container service on a fixed schedule.</p><span class="code">562111</span></li>
+        <li><span class="n">05</span><h3>Building and site support</h3><p>Small recurring upkeep and other services to buildings and grounds.</p><span class="code">561790</span></li>
+        <li><span class="n">06</span><h3>Equipment rental</h3><p>Short-term commercial and industrial equipment, delivered to site.</p><span class="code">532490</span></li>
+        <li><span class="n">07</span><h3>Supplies</h3><p>Industrial, hardware and facility supplies sourced and shipped to the point of use.</p><span class="code">4238 / 4239</span></li>
+      </ol>
+      <p class="note">Codes at right are North American Industry Classification System (NAICS) codes. The full list is on our federal vendor record under the Unique Entity ID above.</p>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="head"><span class="mono">02 / Method</span><h2 class="title">How we work</h2></div>
+      <div class="method">
+        <div><span class="step">STEP 1</span><h3>We hold the contract and answer for it.</h3><p>Quotes, paperwork, scheduling, invoicing and any problem on site come to one person at Snow Lab. The buyer never has to chase a crew.</p></div>
+        <div><span class="step">STEP 2</span><h3>Local, licensed crews do the work.</h3><p>Each job is matched to a company that already works nearby and holds the state or county license the work needs.</p></div>
+        <div><span class="step">STEP 3</span><h3>Wage rules are priced in from the start.</h3><p>Where federal wage rates apply to a service, they are in the quote and in the crew's agreement before work begins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="area">
+    <div class="wrap">
+      <div class="head"><span class="mono">03 / Area</span><h2 class="title">Where we work</h2></div>
+      <div class="area">
+        <p>We are based in Vancouver, Washington, and take work within about two hours of the lower Columbia River, on both sides of the state line.</p>
+        <ul class="places">
+          <li>Vancouver and Clark County</li>
+          <li>Portland metro</li>
+          <li>Columbia River Gorge</li>
+          <li>Mount Hood</li>
+          <li>Gifford Pinchot and Mount St. Helens</li>
+          <li>Longview and Kelso</li>
+          <li>Lower Columbia and the coast</li>
+          <li>Ridgefield and Woodland</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="mono">04 / Contact</span><br>
+    <a class="mail" href="mailto:snowlablogistics@gmail.com">snowlablogistics@gmail.com</a>
+    <p>Send the scope, the location and the date you need a price by. Contracting officers are welcome to write directly.</p>
+    <div class="foot mono">
+      <span>Snow Lab Logistics LLC &middot; Vancouver, WA 98661</span>
+      <span>UEI K2U7SSMVCJ56 &middot; CAGE 9MDV3</span>
+      <span>&copy; 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
